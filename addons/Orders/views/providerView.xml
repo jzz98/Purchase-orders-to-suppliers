@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="provider_view_list" model="ir.ui.view">
+        <field name="name">provider.provider.list</field>
+        <field name="model">provider.provider</field>
+        <field name="arch" type="xml">
+            <list string="Proveedores" default_order="providerName">
+                <field name="providerName" string="Proveedor"/>
+                <field name="contact" string="Contacto"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="provider_view_form" model="ir.ui.view">
+        <field name="name">provider.provider.form</field>
+        <field name="model">provider.provider</field>
+        <field name="arch" type="xml">
+            <form string="Proveedor">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="providerName" class="oe_edit_only" string="Nombre"/>
+                        <h1><field name="providerName" placeholder="Nombre del proveedor"/></h1>
+                    </div>
+                    <group>
+                        <field name="contact" string="Contacto" placeholder="Teléfono o correo electrónico"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="provider_view_search" model="ir.ui.view">
+        <field name="name">provider.provider.search</field>
+        <field name="model">provider.provider</field>
+        <field name="arch" type="xml">
+            <search string="Buscar proveedores">
+                <field name="providerName" string="Proveedor"/>
+                <field name="contact" string="Contacto"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_providers" model="ir.actions.act_window">
+        <field name="name">Proveedores</field>
+        <field name="res_model">provider.provider</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="provider_view_search"/>
+    </record>
+</odoo>

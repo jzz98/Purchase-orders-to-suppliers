@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_orders" model="ir.actions.act_window">
+        <field name="name">Orders</field>
+        <field name="res_model">orders.orders</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menú principal -->
+    <menuitem
+        id="menu_orders_root"
+        name="Orders"
+        sequence="10" />
+
+    <!-- Submenú -->
+    <menuitem
+        id="menu_orders"
+        name="Pedidos"
+        parent="menu_orders_root"
+        action="action_orders"
+        sequence="1" />
+
+    <menuitem
+        id="menu_products"
+        name="Productos"
+        parent="menu_orders_root"
+        action="action_products"
+        sequence="2" />
+
+    <menuitem
+        id="menu_providers"
+        name="Proveedores"
+        parent="menu_orders_root"
+        action="action_providers"
+        sequence="3" />
+</odoo>

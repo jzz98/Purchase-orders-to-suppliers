@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_oders_orders,orders.orders,model_orders_orders,,1,1,1,1
+access_provider_provider,provider.provider,model_provider_provider,,1,1,1,1
+access_product_product,product.product,model_product_product,,1,1,1,1

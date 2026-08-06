@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="orders_view_list" model="ir.ui.view">
+        <field name="name">orders.orders.list</field>
+        <field name="model">orders.orders</field>
+        <field name="arch" type="xml">
+            <list string="Pedidos" default_order="date desc, id desc">
+                <field name="date" string="Fecha"/>
+                <field name="providerId" string="Proveedor"/>
+                <field name="productToOrder" string="Productos" widget="many2many_tags"/>
+                <field name="quantity" string="Cantidad" sum="Total"/>
+                <field name="price" string="Coste" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="orders_view_form" model="ir.ui.view">
+        <field name="name">orders.orders.form</field>
+        <field name="model">orders.orders</field>
+        <field name="arch" type="xml">
+            <form string="Pedido">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><span>Pedido</span></h1>
+                    </div>
+                    <group> 
+                        <group string="Datos del pedido">
+                            <field name="date" string="Fecha"/>
+                            <field name="providerId" string="Proveedor"/>
+                        </group>
+                        <group string="Importes">
+                            <field name="quantity" string="Cantidad"/>
+                            <field name="price" string="Coste"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Productos">
+                            <field name="productToOrder" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="orders_view_search" model="ir.ui.view">
+        <field name="name">orders.orders.search</field>
+        <field name="model">orders.orders</field>
+        <field name="arch" type="xml">
+            <search string="Buscar pedidos">
+                <field name="providerId" string="Proveedor"/>
+                <field name="date" string="Fecha"/>
+                <filter name="group_provider" string="Por proveedor" context="{'group_by': 'providerId'}"/>
+                <filter name="group_date" string="Por fecha" context="{'group_by': 'date'}"/>
+            </search>
+        </field>
+    </record>
+</odoo>
